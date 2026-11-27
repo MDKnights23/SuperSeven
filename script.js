@@ -1759,6 +1759,22 @@ function loadTestScores() {
     '11|Cincinnati Bengals@Washington Commanders': {
       awayScore: 20,
       homeScore: 22
+    },
+    '12|Green Bay Packers@Los Angeles Rams': {
+      awayScore: 13,
+      homeScore: 26
+    },
+    '12|Chicago Bears@Detroit Lions': {
+      awayScore: 39,
+      homeScore: 35
+    },
+    '12|Philadelphia Eagles@Dallas Cowboys': {
+      awayScore: 39,
+      homeScore: 38
+    },
+    '12|Kansas City Chiefs@Buffalo Bills': {
+      awayScore: 10,
+      homeScore: 13
     }
   };
 
