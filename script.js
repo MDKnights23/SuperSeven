@@ -1775,6 +1775,54 @@ function loadTestScores() {
     '12|Kansas City Chiefs@Buffalo Bills': {
       awayScore: 10,
       homeScore: 13
+    },
+    '12|Denver Broncos@Pittsburgh Steelers': {
+      awayScore: 5,
+      homeScore: 27
+    },
+    '12|New York Jets@Miami Dolphins': {
+      awayScore: 23,
+      homeScore: 12
+    },
+    '12|New Orleans Saints@Cincinnati Bengals': {
+      awayScore: 9,
+      homeScore: 19
+    },
+    '12|New York Giants@Indianapolis Colts': {
+      awayScore: 34,
+      homeScore: 30
+    },
+    '12|Atlanta Falcons@Minnesota Vikings': {
+      awayScore: 14,
+      homeScore: 28
+    },
+    '12|Tennessee Titans@Jacksonville Jaguars': {
+      awayScore: 20,
+      homeScore: 37
+    },
+    '12|Baltimore Ravens@Houston Texans': {
+      awayScore: 23,
+      homeScore: 26
+    },
+    '12|New England Patriots@Los Angeles Chargers': {
+      awayScore: 35,
+      homeScore: 10
+    },
+    '12|Washington Commanders@Arizona Cardinals': {
+      awayScore: 27,
+      homeScore: 17
+    },
+    '12|Seattle Seahawks@San Francisco 49ers': {
+      awayScore: 17,
+      homeScore: 20
+    },
+    '12|Las Vegas Raiders@Cleveland Browns': {
+      awayScore: 16,
+      homeScore: 13
+    },
+    '12|Carolina Panthers@Tampa Bay Buccaneers': {
+      awayScore: 38,
+      homeScore: 20
     }
   };
 
