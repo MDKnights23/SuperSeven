@@ -755,7 +755,7 @@ const week12Matchups = [
 const week13Matchups = [
   { away: 'Kansas City Chiefs', home: 'Los Angeles Rams', homeLine: '+2.5', day: 'Thu', date: '12/3', time: '7:15 PM CT' },
   { away: 'Detroit Lions', home: 'Atlanta Falcons', homeLine: '+5.5', day: 'Sun', date: '12/6', time: '12:00 PM CT' },
-  { away: 'Los Angeles Chargers', home: 'Tampa Bay Buccaneers', homeLine: '+7', day: 'Sun', date: '12/6', time: '12:00 PM CT' },
+  { away: 'Los Angeles Chargers', home: 'Tampa Bay Buccaneers', homeLine: '-7', day: 'Sun', date: '12/6', time: '12:00 PM CT' },
   { away: 'Washington Commanders', home: 'Tennessee Titans', homeLine: '+5.5', day: 'Sun', date: '12/6', time: '12:00 PM CT' },
   { away: 'Cincinnati Bengals', home: 'Cleveland Browns', homeLine: '+7', day: 'Sun', date: '12/6', time: '12:00 PM CT' },
   { away: 'San Francisco 49ers', home: 'New York Giants', homeLine: '+5.5', day: 'Sun', date: '12/6', time: '12:00 PM CT' },
