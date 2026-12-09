@@ -1823,6 +1823,62 @@ function loadTestScores() {
     '12|Carolina Panthers@Tampa Bay Buccaneers': {
       awayScore: 38,
       homeScore: 20
+    },
+    '13|Kansas City Chiefs@Los Angeles Rams': {
+      awayScore: 17,
+      homeScore: 10
+    },
+    '13|Detroit Lions@Atlanta Falcons': {
+      awayScore: 20,
+      homeScore: 12
+    },
+    '13|Los Angeles Chargers@Tampa Bay Buccaneers': {
+      awayScore: 12,
+      homeScore: 20
+    },
+    '13|Washington Commanders@Tennessee Titans': {
+      awayScore: 20,
+      homeScore: 27
+    },
+    '13|Cincinnati Bengals@Cleveland Browns': {
+      awayScore: 10,
+      homeScore: 27
+    },
+    '13|San Francisco 49ers@New York Giants': {
+      awayScore: 33,
+      homeScore: 23
+    },
+    '13|Green Bay Packers@New Orleans Saints': {
+      awayScore: 33,
+      homeScore: 20
+    },
+    '13|Jacksonville Jaguars@Chicago Bears': {
+      awayScore: 9,
+      homeScore: 27
+    },
+    '13|Philadelphia Eagles@Arizona Cardinals': {
+      awayScore: 38,
+      homeScore: 39
+    },
+    '13|Miami Dolphins@Denver Broncos': {
+      awayScore: 10,
+      homeScore: 41
+    },
+    '13|Carolina Panthers@Minnesota Vikings': {
+      awayScore: 17,
+      homeScore: 30
+    },
+    '13|Buffalo Bills@New England Patriots': {
+      awayScore: 24,
+      homeScore: 26
+    },
+    '13|Houston Texans@Pittsburgh Steelers': {
+      awayScore: 10,
+      homeScore: 13
+    },
+    '13|Dallas Cowboys@Seattle Seahawks': {
+      awayScore: 10,
+      homeScore: 36
     }
   };
 
