@@ -807,23 +807,22 @@ const week15Matchups = [
 ];
 
 const week16Matchups = [
-  { away: 'Houston Texans', home: 'Philadelphia Eagles', homeLine: 'OFF', day: 'Thu', date: '12/24', time: '7:15 PM CT' },
-  { away: 'Green Bay Packers', home: 'Chicago Bears', homeLine: 'OFF', day: 'Fri', date: '12/25', time: '12:00 PM CT' },
-  { away: 'Buffalo Bills', home: 'Denver Broncos', homeLine: 'OFF', day: 'Fri', date: '12/25', time: '3:30 PM CT' },
-  { away: 'Los Angeles Rams', home: 'Seattle Seahawks', homeLine: 'OFF', day: 'Fri', date: '12/25', time: '7:15 PM CT' },
-  { away: 'TBD', home: 'TBD', homeLine: 'OFF', day: 'Sat', date: '12/26', time: '3:30 PM CT' },
-  { away: 'TBD', home: 'TBD', homeLine: 'OFF', day: 'Sat', date: '12/26', time: '7:00 PM CT' },
-  { away: 'Tampa Bay Buccaneers', home: 'Atlanta Falcons', homeLine: 'OFF', day: 'Sun', date: '12/27', time: 'TBD' },
-  { away: 'Washington Commanders', home: 'Minnesota Vikings', homeLine: 'OFF', day: 'Sun', date: '12/27', time: 'TBD' },
-  { away: 'Carolina Panthers', home: 'Pittsburgh Steelers', homeLine: 'OFF', day: 'Sun', date: '12/27', time: 'TBD' },
-  { away: 'Cincinnati Bengals', home: 'Indianapolis Colts', homeLine: 'OFF', day: 'Sun', date: '12/27', time: 'TBD' },
-  { away: 'New England Patriots', home: 'New York Jets', homeLine: 'OFF', day: 'Sun', date: '12/27', time: '12:00 PM CT' },
-  { away: 'Cleveland Browns', home: 'Baltimore Ravens', homeLine: 'OFF', day: 'Sun', date: '12/27', time: '12:00 PM CT' },
-  { away: 'Los Angeles Chargers', home: 'Miami Dolphins', homeLine: 'OFF', day: 'Sun', date: '12/27', time: '12:00 PM CT' },
-  { away: 'Arizona Cardinals', home: 'Las Vegas Raiders', homeLine: 'OFF', day: 'Sun', date: '12/27', time: '3:05 PM CT' },
-  { away: 'San Francisco 49ers', home: 'Kansas City Chiefs', homeLine: 'OFF', day: 'Sun', date: '12/27', time: '3:25 PM CT' },
-  { away: 'Jacksonville Jaguars', home: 'Dallas Cowboys', homeLine: 'OFF', day: 'Sun', date: '12/27', time: '7:20 PM CT' },
-  { away: 'New York Giants', home: 'Detroit Lions', homeLine: 'OFF', day: 'Mon', date: '12/28', time: '7:15 PM CT' }
+  { away: 'Houston Texans', home: 'Philadelphia Eagles', homeLine: '+7', day: 'Thu', date: '12/24', time: '7:00 PM CT' },
+  { away: 'Green Bay Packers', home: 'Chicago Bears', homeLine: '-3.5', day: 'Fri', date: '12/25', time: '12:00 PM CT' },
+  { away: 'Buffalo Bills', home: 'Denver Broncos', homeLine: '+3', day: 'Fri', date: '12/25', time: '3:30 PM CT' },
+  { away: 'Los Angeles Rams', home: 'Seattle Seahawks', homeLine: '-3.5', day: 'Fri', date: '12/25', time: '7:15 PM CT' },
+  { away: 'Cincinnati Bengals', home: 'Indianapolis Colts', homeLine: '+7', day: 'Sat', date: '12/26', time: '3:25 PM CT' },
+  { away: 'Washington Commanders', home: 'Minnesota Vikings', homeLine: '-7', day: 'Sat', date: '12/26', time: '12:00 PM CT' },
+  { away: 'Tampa Bay Buccaneers', home: 'Atlanta Falcons', homeLine: '+3', day: 'Sun', date: '12/27', time: '12:00 PM CT' },
+  { away: 'Carolina Panthers', home: 'Pittsburgh Steelers', homeLine: '+3', day: 'Sun', date: '12/27', time: '12:00 PM CT' },
+  { away: 'Arizona Cardinals', home: 'New Orleans Saints', homeLine: '-6.5', day: 'Sun', date: '12/27', time: '12:00 PM CT' },
+  { away: 'Cleveland Browns', home: 'Baltimore Ravens', homeLine: '-3', day: 'Sun', date: '12/27', time: '12:00 PM CT' },
+  { away: 'Los Angeles Chargers', home: 'Miami Dolphins', homeLine: '+3.5', day: 'Sun', date: '12/27', time: '12:00 PM CT' },
+  { away: 'New England Patriots', home: 'New York Jets', homeLine: '-2', day: 'Sun', date: '12/27', time: '12:00 PM CT' },
+  { away: 'Tennessee Titans', home: 'Las Vegas Raiders', homeLine: '-2.5', day: 'Sun', date: '12/27', time: '3:05 PM CT' },
+  { away: 'San Francisco 49ers', home: 'Kansas City Chiefs', homeLine: '+3', day: 'Sun', date: '12/27', time: '3:25 PM CT' },
+  { away: 'Jacksonville Jaguars', home: 'Dallas Cowboys', homeLine: '+3.5', day: 'Sun', date: '12/27', time: '7:20 PM CT' },
+  { away: 'New York Giants', home: 'Detroit Lions', homeLine: '-5.5', day: 'Mon', date: '12/28', time: '7:15 PM CT' }
 ];
 
 const week17Matchups = [
@@ -1033,7 +1032,7 @@ function getLocalKickoffLabel(matchup, week) {
 }
 
 function getCurrentContestWeek(date = new Date()) {
-  return 15;
+  return 16;
 }
 
 function loadPicks() {
@@ -1939,6 +1938,70 @@ function loadTestScores() {
     '14|Pittsburgh Steelers@Jacksonville Jaguars': {
       awayScore: 9,
       homeScore: 27
+    },
+    '15|San Francisco 49ers@Los Angeles Chargers': {
+      awayScore: 31,
+      homeScore: 21
+    },
+    '15|Seattle Seahawks@Philadelphia Eagles': {
+      awayScore: 25,
+      homeScore: 17
+    },
+    '15|Chicago Bears@Buffalo Bills': {
+      awayScore: 28,
+      homeScore: 34
+    },
+    '15|Jacksonville Jaguars@Houston Texans': {
+      awayScore: 16,
+      homeScore: 10
+    },
+    '15|Baltimore Ravens@Pittsburgh Steelers': {
+      awayScore: 13,
+      homeScore: 13
+    },
+    '15|Cleveland Browns@New York Giants': {
+      awayScore: 13,
+      homeScore: 21
+    },
+    '15|Indianapolis Colts@Tennessee Titans': {
+      awayScore: 14,
+      homeScore: 20
+    },
+    '15|Miami Dolphins@Green Bay Packers': {
+      awayScore: 7,
+      homeScore: 28
+    },
+    '15|New Orleans Saints@Tampa Bay Buccaneers': {
+      awayScore: 32,
+      homeScore: 20
+    },
+    '15|Cincinnati Bengals@Carolina Panthers': {
+      awayScore: 20,
+      homeScore: 45
+    },
+    '15|Atlanta Falcons@Washington Commanders': {
+      awayScore: 22,
+      homeScore: 21
+    },
+    '15|New York Jets@Arizona Cardinals': {
+      awayScore: 35,
+      homeScore: 14
+    },
+    '15|Dallas Cowboys@Los Angeles Rams': {
+      awayScore: 23,
+      homeScore: 30
+    },
+    '15|Denver Broncos@Las Vegas Raiders': {
+      awayScore: 31,
+      homeScore: 30
+    },
+    '15|Detroit Lions@Minnesota Vikings': {
+      awayScore: 27,
+      homeScore: 24
+    },
+    '15|New England Patriots@Kansas City Chiefs': {
+      awayScore: 23,
+      homeScore: 20
     }
   };
 
