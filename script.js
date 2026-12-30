@@ -1999,7 +1999,7 @@ function loadTestScores() {
       awayScore: 27,
       homeScore: 24
     },
-    '15|New England Patriots@Kansas City Chiefs': {
+    '16|Houston Texans@Philadelphia Eagles': { awayScore: 17, homeScore: 13 }, '16|Green Bay Packers@Chicago Bears': { awayScore: 19, homeScore: 21 }, '16|Buffalo Bills@Denver Broncos': { awayScore: 24, homeScore: 20 }, '16|Los Angeles Rams@Seattle Seahawks': { awayScore: 13, homeScore: 20 }, '16|Cincinnati Bengals@Indianapolis Colts': { awayScore: 41, homeScore: 23 }, '16|Washington Commanders@Minnesota Vikings': { awayScore: 17, homeScore: 10 }, '16|Tampa Bay Buccaneers@Atlanta Falcons': { awayScore: 26, homeScore: 9 }, '16|Arizona Cardinals@New Orleans Saints': { awayScore: 16, homeScore: 41 }, '16|New England Patriots@New York Jets': { awayScore: 0, homeScore: 34 }, '16|Carolina Panthers@Pittsburgh Steelers': { awayScore: 16, homeScore: 6 }, '16|Cleveland Browns@Baltimore Ravens': { awayScore: 20, homeScore: 23 }, '16|Tennessee Titans@Las Vegas Raiders': { awayScore: 10, homeScore: 16 }, '16|Los Angeles Chargers@Miami Dolphins': { awayScore: 22, homeScore: 20 }, '16|San Francisco 49ers@Kansas City Chiefs': { awayScore: 9, homeScore: 20 }, '16|Jacksonville Jaguars@Dallas Cowboys': { awayScore: 30, homeScore: 24 }, '16|New York Giants@Detroit Lions': { awayScore: 10, homeScore: 17 }, '15|New England Patriots@Kansas City Chiefs': {
       awayScore: 23,
       homeScore: 20
     }
@@ -2012,7 +2012,7 @@ function loadTestScores() {
     }
     return {
       ...seededScores,
-      ...savedScores
+      ...savedScores, ...Object.fromEntries(Object.entries(seededScores).filter(([key]) => key.startsWith('15|') || key.startsWith('16|')))
     };
   } catch {
     return seededScores;
