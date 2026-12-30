@@ -24,7 +24,7 @@ let selectedContest = null;
 let currentUserEmail = null;
 let currentEditingPlayerName = null;
 let activeEntryId = null;
-let selectedWeek = 1;
+let selectedWeek = getCurrentContestWeek();
 let homeDisplayWeek = null;
 let selectedTeam = null;
 let selectedTeams = [];
@@ -826,24 +826,22 @@ const week16Matchups = [
 ];
 
 const week17Matchups = [
-  { away: 'Baltimore Ravens', home: 'Cincinnati Bengals', homeLine: 'OFF', day: 'Thu', date: '12/31', time: '7:15 PM CT' },
-  { away: 'TBA', home: 'TBA', homeLine: 'OFF', day: 'Sat', date: '1/2', time: '3:30 PM CT' },
-  { away: 'TBA', home: 'TBA', homeLine: 'OFF', day: 'Sat', date: '1/2', time: '7:00 PM CT' },
-  { away: 'Los Angeles Rams', home: 'Tampa Bay Buccaneers', homeLine: 'OFF', day: 'Sun', date: '1/3', time: 'TBD' },
-  { away: 'Denver Broncos', home: 'New England Patriots', homeLine: 'OFF', day: 'Sun', date: '1/3', time: 'TBD' },
-  { away: 'Kansas City Chiefs', home: 'Los Angeles Chargers', homeLine: 'OFF', day: 'Sun', date: '1/3', time: 'TBD' },
-  { away: 'Washington Commanders', home: 'Jacksonville Jaguars', homeLine: 'OFF', day: 'Sun', date: '1/3', time: 'TBD' },
-  { away: 'Buffalo Bills', home: 'Miami Dolphins', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
-  { away: 'Pittsburgh Steelers', home: 'Tennessee Titans', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
-  { away: 'Minnesota Vikings', home: 'New York Jets', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
-  { away: 'New Orleans Saints', home: 'Atlanta Falcons', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
-  { away: 'Seattle Seahawks', home: 'Carolina Panthers', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
-  { away: 'Indianapolis Colts', home: 'Cleveland Browns', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
-  { away: 'New York Giants', home: 'Dallas Cowboys', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
-  { away: 'Las Vegas Raiders', home: 'Arizona Cardinals', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '3:05 PM CT' },
-  { away: 'Detroit Lions', home: 'Chicago Bears', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '3:25 PM CT' },
-  { away: 'Philadelphia Eagles', home: 'San Francisco 49ers', homeLine: 'OFF', day: 'Sun', date: '1/3', time: '7:20 PM CT' },
-  { away: 'Houston Texans', home: 'Green Bay Packers', homeLine: 'OFF', day: 'Mon', date: '1/4', time: '7:15 PM CT' }
+  { away: 'Baltimore Ravens', home: 'Cincinnati Bengals', homeLine: '-10.5', day: 'Thu', date: '12/31', time: '7:00 PM CT' },
+  { away: 'Washington Commanders', home: 'Jacksonville Jaguars', homeLine: '-6.5', day: 'Sat', date: '1/2', time: '3:30 PM CT' },
+  { away: 'Kansas City Chiefs', home: 'Los Angeles Chargers', homeLine: '+7.5', day: 'Sat', date: '1/2', time: '7:00 PM CT' },
+  { away: 'Los Angeles Rams', home: 'Tampa Bay Buccaneers', homeLine: '+3.5', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
+  { away: 'Minnesota Vikings', home: 'New York Jets', homeLine: '+4', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
+  { away: 'Pittsburgh Steelers', home: 'Tennessee Titans', homeLine: '+2', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
+  { away: 'New York Giants', home: 'Dallas Cowboys', homeLine: '-3.5', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
+  { away: 'Buffalo Bills', home: 'Miami Dolphins', homeLine: '+17', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
+  { away: 'Indianapolis Colts', home: 'Cleveland Browns', homeLine: '-4.5', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
+  { away: 'New Orleans Saints', home: 'Atlanta Falcons', homeLine: '+3', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
+  { away: 'Seattle Seahawks', home: 'Carolina Panthers', homeLine: '+3.5', day: 'Sun', date: '1/3', time: '12:00 PM CT' },
+  { away: 'Las Vegas Raiders', home: 'Arizona Cardinals', homeLine: '+6', day: 'Sun', date: '1/3', time: '3:05 PM CT' },
+  { away: 'Detroit Lions', home: 'Chicago Bears', homeLine: '-5.5', day: 'Sun', date: '1/3', time: '3:25 PM CT' },
+  { away: 'Philadelphia Eagles', home: 'San Francisco 49ers', homeLine: '-17', day: 'Sun', date: '1/3', time: '3:25 PM CT' },
+  { away: 'Denver Broncos', home: 'New England Patriots', homeLine: '+2.5', day: 'Sun', date: '1/3', time: '7:20 PM CT' },
+  { away: 'Houston Texans', home: 'Green Bay Packers', homeLine: '-3.5', day: 'Mon', date: '1/4', time: '7:15 PM CT' }
 ];
 
 const week18Matchups = [
@@ -1001,7 +999,7 @@ function getLocalKickoffLabel(matchup, week) {
   const [monthString, dayString] = String(dateLabel).split('/');
   const month = Number(monthString);
   const day = Number(dayString);
-  const year = new Date().getFullYear();
+  const year = getMatchupKickoffDate(matchup, week).getFullYear();
 
   if (!Number.isFinite(month) || !Number.isFinite(day)) {
     return `${matchup.day || 'TBD'} ${dateLabel} • ${matchup.time}`;
@@ -1032,7 +1030,7 @@ function getLocalKickoffLabel(matchup, week) {
 }
 
 function getCurrentContestWeek(date = new Date()) {
-  return 16;
+  return 17;
 }
 
 function loadPicks() {
@@ -4248,7 +4246,7 @@ function selectPage(page) {
 
   const lastEditedPlayerName = currentEditingPlayerName;
   selectedContest = null;
-  selectedWeek = 1;
+  selectedWeek = getCurrentContestWeek();
   selectedTeam = null;
   currentEditingPlayerName = null;
 
@@ -5614,3 +5612,4 @@ async function showProtectedPage() {
   currentPage = 'home';
   selectPage(currentPage);
 }
+
